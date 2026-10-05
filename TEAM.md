@@ -1,11 +1,11 @@
 # Team Roster:
 Name - Email - Phone Number - GitHub Username
 
-Karen Bei - kbei@bu.edu - - kbei5234
+Karen Bei - kbei@bu.edu - (760) 697-5524- kbei5234
 
-Zachary Nassar - znassar@bu.edu - 781-731-5439 - Z-nassar
+Zachary Nassar - znassar@bu.edu - (781) 731-5439 - Z-nassar
 
-Kevin Zhang - kzhang04@bu.edu - -
+Kevin Zhang - kzhang04@bu.edu - (916) 260-1877 - kzhang-04
 
 # Primary Communication Channel:
 Text Group Chat
