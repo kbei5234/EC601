@@ -37,7 +37,7 @@ This paper implements brain tumor image processing by pre processing the image a
 This paper handles the pipeline on brain tumor images by implementing threshold segmentation, leaving room to explore the application on 3D images.  
 3. [I. Bouganssa, M. Sbihi, and M. Zaim, “Implementation on a FPGA of edge detection algorithm in medical image and tumors characterization,” in Proc. 2016 5th International Conference on Multimedia Computing and Systems (ICMCS), Marrakech, Morocco, 2016, pp. 59–64, doi: 10.1109/ICMCS.2016.7905655.](https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=7905655)   
 This paper implements edge detection on FPGA to handle brain tumor detection, where possible extensions off the work include testing images of higher resolution and size while still maintaining real time results.   
-4. [S. V. Rolei and R. P. Patil, “A review: FPGA based image segmentation for medical images,” International Journal of Advanced Research in Electrical, Electronics and Instrumentation Engineering, vol. 4, no. 4, Apr. 2015, doi: 10.15662/ijareeie.2015.0404129. ](https://www.ijareeie.com/upload/2015/april/129_A%20Review.pdf) 
+4. [S. V. Rolei and R. P. Patil, “A review: FPGA based image segmentation for medical images,” International Journal of Advanced Research in Electrical, Electronics and Instrumentation Engineering, vol. 4, no. 4, Apr. 2015, doi: 10.15662/ijareeie.2015.0404129. ](https://www.ijareeie.com/upload/2015/april/129_A%20Review.pdf)  
 This paper presents an overview of different image segmentation methods, so open work could include implementing the methods on an FPGA and applying them to medical images.  
 5. [Register Transfer Level Model For CNN Tumor Detection on FPGA](https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9664940)   
 This paper creates a supervised CNN model for binary classification (positive or negative) of brain images on FPGA. One possible extension is to increase the number of classes, such as no tumor, small tumor, large tumor, to help medical professionals better assess the risks.  
@@ -56,11 +56,11 @@ This paper discusses two ways to improve image quality through contrast enhancem
 3. If the doctor cannot extract essential information from the image, then they cannot even prescribe any treatment, presenting risks to the patient, but also their reputation.  
 
 **11. Faculty List**  
-Irving Bigio  
+<u>Irving Bigio</u>    
 Relevant Paper: Volumetric assessment of cerebral myelin in Alzheimer’s disease and Chronic Traumatic Encephalopathy using polarization-sensitive optical coherence tomography and birefringence microscopy  
 Question: What are some challenges of building a model to identify certain features in brain images?  
 
-Ajay Joshi  
+<u>Ajay Joshi</u>    
 Relevant paper: Network and Memory Architectures for Manycore/GPU Systems (funded by NSF, DARPA)  
 Question: What suggestions would you have to ensure that the memory architecture is scalable?  
 
