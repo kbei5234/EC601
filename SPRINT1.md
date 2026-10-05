@@ -56,11 +56,11 @@ This paper discusses two ways to improve image quality through contrast enhancem
 3. If the doctor cannot extract essential information from the image, then they cannot even prescribe any treatment, presenting risks to the patient, but also their reputation.  
 
 **11. Faculty List**  
-<u>Irving Bigio</u>    
+<ins>Irving Bigio</ins>    
 Relevant Paper: Volumetric assessment of cerebral myelin in Alzheimer’s disease and Chronic Traumatic Encephalopathy using polarization-sensitive optical coherence tomography and birefringence microscopy  
 Question: What are some challenges of building a model to identify certain features in brain images?  
 
-<u>Ajay Joshi</u>    
+<ins>Ajay Joshi</ins>    
 Relevant paper: Network and Memory Architectures for Manycore/GPU Systems (funded by NSF, DARPA)  
 Question: What suggestions would you have to ensure that the memory architecture is scalable?  
 
