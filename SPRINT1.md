@@ -1,4 +1,4 @@
-**1. Mission**
+**1. Mission**  
 For medical imaging specialists who want reliable, fast, and low power detection tools, the fpga based edge detection pipeline is a hardware simulation that explores the capabilities of fpga customization and reconfigurability. Unlike classical imaging technologies, such as mri, it offers a cheaper and more portable way of providing medical imaging results. 
 
 **2. Target User**  
@@ -11,23 +11,23 @@ The target user is the medical imaging specialist intending to get fast and accu
 4. As the patient, I want each scan to accurately represent my current state, with the mean squared error less than 0.3, so that I can begin any necessary treatments and have a better prognosis.
 5. As a medical imaging researcher, I want to compare the FPGA pipeline's output with a reference software implementation, so that I can verify its accuracy and evaluate its performance.
 
-**4. Feasibility**
-[MedMNIST]([url](https://medmnist.com/)) --> [Zenodo Standardized Datasets]([url](https://zenodo.org/records/10519652))  
+**4. Feasibility**  
+[MedMNIST](https://medmnist.com/) --> [Zenodo Standardized Datasets]((https://zenodo.org/records/10519652))  
 
-**5. Tooling**  
-- Languages
+**5. Tooling**    
+- Languages  
     - Python for image loading/pre processing  
     - Verilog for on-FPGA processing pipeline   
-- FPGA Development Tools
+- FPGA Development Tools  
     - Xilinx Vivado — synthesis, implementation, FPGA programming, and hardware testing.
  
-**6. Demo Sentence**
+**6. Demo Sentence**  
 At the end of the two weeks, we will show that we can load an image into memory of an FPGA.  
 
-**7. Riskiest Assumption**
-We change direction if the image cannot be loaded onto the FPGA because there will not be enough memory resources. 
+**7. Riskiest Assumption**  
+We change direction if the image cannot be loaded onto the FPGA because there will not be enough memory resources.  
 
-**8. Baseline Evaluation**
+**8. Baseline Evaluation**  
 The system performs the segmentation task with 95% accuracy, compared to the properties of the input image.   
 
 **9. Related Work**  
