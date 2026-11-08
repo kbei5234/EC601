@@ -8,7 +8,7 @@ module process_image (
     input read_done,
 
     // debug signals
-    output reg debug_read_pixel,
+    output reg [7:0] debug_read_pixel,
     
     output reg [7:0] processed_pixel,
     output reg processed_done
