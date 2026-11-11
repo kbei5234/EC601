@@ -1,7 +1,8 @@
+`include "image_params.v"
+
 // read the image from the python file
 
-// num pixels is 251 * 201
-module read_image #(parameter ADDR_WIDTH = 16, parameter NUM_PIXELS = 50451)(
+module read_image (
     input clk,
     input rst,
 
@@ -13,9 +14,9 @@ module read_image #(parameter ADDR_WIDTH = 16, parameter NUM_PIXELS = 50451)(
     );
     
     // array holding all the pixels of the input image
-    reg [7:0] img_mem [0:NUM_PIXELS - 1];
+    reg [7:0] img_mem [0:`NUM_PIXELS - 1];
 
-    reg [ADDR_WIDTH-1:0] address = 0;
+    reg [`ADDR_WIDTH-1:0] address = 0;
 
     // to track if the pixel values have been written into the file yet
     reg dumped = 0;
@@ -31,7 +32,7 @@ module read_image #(parameter ADDR_WIDTH = 16, parameter NUM_PIXELS = 50451)(
             address       <= 0;
             done          <= 0;
         end
-        else if (address < NUM_PIXELS) begin // valid from 0 to num_pixels-1
+        else if (address < `NUM_PIXELS) begin // valid from 0 to num_pixels-1
             pixel         <= img_mem[address];
             address       <= address + 1;
             done          <= 0;
@@ -39,7 +40,7 @@ module read_image #(parameter ADDR_WIDTH = 16, parameter NUM_PIXELS = 50451)(
         else begin
             done          <= 1;
             if (!dumped) begin
-                // This writes out the actual populated memory to your absolute path
+                // this writes the memory to the output .mem file
                 $writememh("/project/ece601/FPGA Image Processing/result.mem", img_mem);
                 $display("Memory successfully dumped to file!");
                 dumped <= 1;

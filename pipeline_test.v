@@ -5,10 +5,10 @@ module pipeline_test;
     
     // output
     wire processed_done;
-    wire [7:0] processed_pixel;
+    wire [`DATA_WIDTH-1:0] processed_pixel;
     
     // debug output
-    wire [7:0] debug_read_pixel;
+    wire [`DATA_WIDTH-1:0] debug_read_pixel;
 
 pipeline pipeline_uut(
     .clk(clk),
@@ -21,15 +21,18 @@ pipeline pipeline_uut(
 always #5 clk = ~clk;
 
     initial begin
+        
         $dumpfile("waveform.vcd");
         $dumpvars;
 
-        // rst = 1;
+        rst = 1;
 
         #10
 
         clk = 0;
         rst = 0;
+
+        // $readmemh("image_hex.mem", img_mem);
 
         @(posedge processed_done); // write to file after memory has been read and processed
 

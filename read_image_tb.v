@@ -1,14 +1,13 @@
-module read_image_tb;
-    
-    parameter NUM_PIXELS = 50451;
-    parameter ADDR_WIDTH = 16;
+`include "image_params.v"
 
+module read_image_tb;
     reg clk;
     reg rst; 
 
     wire [7:0] pixel;
     wire done;
 
+    // instantiate uut
     read_image read_image_uut (
         .clk(clk),
         .rst(rst),

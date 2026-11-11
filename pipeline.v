@@ -20,7 +20,6 @@ process_image process_image1 (
     .clk(clk),
     .rst(rst),
     .read_pixel(read_pixel),
-    .read_done(read_done),
     .debug_read_pixel(debug_read_pixel),
     .processed_pixel(processed_pixel),
     .processed_done(processed_done)
