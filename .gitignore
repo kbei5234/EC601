@@ -1,0 +1,5 @@
+# simulator build files and waveforms (recreated by run.py)
+build/
+*.vvp
+*.vcd
+__pycache__/

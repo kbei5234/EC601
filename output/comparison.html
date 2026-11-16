@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edge Detection Comparison</title>
+<style>
+  :root { --bg:#f7f7f5; --fg:#1d1d1b; --muted:#666; --card:#fff; --line:#ddd; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#161616; --fg:#eee; --muted:#aaa; --card:#222; --line:#383838; }
+  }
+  body { margin:0; padding:24px 16px; background:var(--bg); color:var(--fg);
+         font:15px/1.5 system-ui, sans-serif; }
+  main { max-width:1200px; margin:0 auto; }
+  h1 { margin:0 0 4px; font-size:22px; }
+  p.sub { margin:0 0 20px; color:var(--muted); }
+  .grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); }
+  figure { margin:0; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px; }
+  img { width:100%; height:auto; image-rendering:pixelated; background:#000; display:block; border-radius:4px; }
+  figcaption { margin-top:8px; }
+  figcaption span { display:block; color:var(--muted); font-size:13px; }
+  table { border-collapse:collapse; margin-top:24px; background:var(--card); }
+  th, td { border:1px solid var(--line); padding:6px 12px; text-align:right; }
+  th:first-child, td:first-child { text-align:left; }
+  .note { color:var(--muted); font-size:13px; max-width:760px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Edge detection comparison</h1>
+  <p class="sub">Input: image_hex.mem, 201 &times; 251 pixels. Click an image to open it full size.</p>
+  <div class="grid">
+      <figure>
+        <img src="original/result.png" alt="Original result" width="201" height="251">
+        <figcaption><strong>Original</strong><span>The input image after passing through read_image (should look unchanged).</span></figcaption>
+      </figure>
+      <figure>
+        <img src="threshold/result_processed.png" alt="Brightness threshold result" width="201" height="251">
+        <figcaption><strong>Brightness threshold</strong><span>pipeline.v: keeps only pixels brighter than 0xCC (204).</span></figcaption>
+      </figure>
+      <figure>
+        <img src="sobel/sobel_processed.png" alt="Sobel result" width="201" height="251">
+        <figcaption><strong>Sobel</strong><span>3x3 Sobel gradient magnitude, |Gx| + |Gy|, clipped at 255.</span></figcaption>
+      </figure>
+      <figure>
+        <img src="scharr/scharr_processed.png" alt="Scharr result" width="201" height="251">
+        <figcaption><strong>Scharr</strong><span>3x3 Scharr gradient magnitude (3-10-3 weights), scaled to match Sobel.</span></figcaption>
+      </figure>
+      <figure>
+        <img src="canny/canny_processed.png" alt="Canny result" width="201" height="251">
+        <figcaption><strong>Canny</strong><span>Blur -&gt; Sobel -&gt; thin edges -&gt; double threshold + hysteresis. 255 = edge.</span></figcaption>
+      </figure>
+  </div>
+  <table>
+    <tr><th>Method</th><th>Strong edge pixels (&ge;128)</th><th>Clipped at 255</th><th>Mean value</th></tr>
+    <tr><td>Sobel</td><td>38.4%</td><td>22.5%</td><td>110.5</td></tr><tr><td>Scharr</td><td>39.3%</td><td>23.2%</td><td>112.4</td></tr><tr><td>Canny</td><td>13.5%</td><td>13.5%</td><td>34.3</td></tr>
+  </table>
+  <p class="note">A high "clipped at 255" percentage means the gain is too high: many different
+  edge strengths all become plain white, which hides the differences between Sobel and Scharr.
+  These numbers describe the outputs; deciding which method is <em>better</em> needs a
+  ground-truth tumor outline to score against.</p>
+</main>
+<script>
+  document.querySelectorAll('img').forEach(i => i.addEventListener('click', () => window.open(i.src)));
+</script>
+</body>
+</html>
