@@ -43,6 +43,10 @@
         <figcaption><strong>Sobel</strong><span>3x3 Sobel gradient magnitude, |Gx| + |Gy|, clipped at 255.</span></figcaption>
       </figure>
       <figure>
+        <img src="prewitt/prewitt_processed.png" alt="Prewitt result" width="201" height="251">
+        <figcaption><strong>Prewitt</strong><span>3x3 Prewitt gradient magnitude (all weights 1), scaled to match Sobel.</span></figcaption>
+      </figure>
+      <figure>
         <img src="scharr/scharr_processed.png" alt="Scharr result" width="201" height="251">
         <figcaption><strong>Scharr</strong><span>3x3 Scharr gradient magnitude (3-10-3 weights), scaled to match Sobel.</span></figcaption>
       </figure>
@@ -50,10 +54,14 @@
         <img src="canny/canny_processed.png" alt="Canny result" width="201" height="251">
         <figcaption><strong>Canny</strong><span>Blur -&gt; Sobel -&gt; thin edges -&gt; double threshold + hysteresis. 255 = edge.</span></figcaption>
       </figure>
+      <figure>
+        <img src="log/log_processed.png" alt="Laplacian of Gaussian result" width="201" height="251">
+        <figcaption><strong>Laplacian of Gaussian</strong><span>Blur -&gt; Laplacian -&gt; zero crossings stronger than THRESH. 255 = edge.</span></figcaption>
+      </figure>
   </div>
   <table>
     <tr><th>Method</th><th>Strong edge pixels (&ge;128)</th><th>Clipped at 255</th><th>Mean value</th></tr>
-    <tr><td>Sobel</td><td>38.4%</td><td>22.5%</td><td>110.5</td></tr><tr><td>Scharr</td><td>39.3%</td><td>23.2%</td><td>112.4</td></tr><tr><td>Canny</td><td>13.5%</td><td>13.5%</td><td>34.3</td></tr>
+    <tr><td>Sobel</td><td>38.4%</td><td>22.5%</td><td>110.5</td></tr><tr><td>Prewitt</td><td>37.0%</td><td>21.7%</td><td>107.5</td></tr><tr><td>Scharr</td><td>39.3%</td><td>23.2%</td><td>112.4</td></tr><tr><td>Canny</td><td>13.5%</td><td>13.5%</td><td>34.3</td></tr><tr><td>Laplacian of Gaussian</td><td>12.4%</td><td>12.4%</td><td>31.6</td></tr>
   </table>
   <p class="note">A high "clipped at 255" percentage means the gain is too high: many different
   edge strengths all become plain white, which hides the differences between Sobel and Scharr.

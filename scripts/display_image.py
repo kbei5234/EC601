@@ -6,7 +6,7 @@ Usage (from anywhere):
 
 For every output/<type>/<name>.mem it writes output/<type>/<name>.png, then:
   output/comparison.html   open in a browser: all results side by side + numbers
-  output/comparison.png    original | Sobel | Scharr | Canny in one picture (for slides)
+  output/comparison.png    original | Sobel | Prewitt | Scharr | LoG | Canny (for slides)
 
 PNG instead of JPG on purpose: JPG compression blurs thin edges.
 No extra packages needed.
@@ -24,13 +24,17 @@ RESULTS = [
      "pipeline.v: keeps only pixels brighter than 0xCC (204)."),
     ("sobel",     "sobel_processed.mem",  "Sobel",
      "3x3 Sobel gradient magnitude, |Gx| + |Gy|, clipped at 255."),
+    ("prewitt",   "prewitt_processed.mem", "Prewitt",
+     "3x3 Prewitt gradient magnitude (all weights 1), scaled to match Sobel."),
     ("scharr",    "scharr_processed.mem", "Scharr",
      "3x3 Scharr gradient magnitude (3-10-3 weights), scaled to match Sobel."),
     ("canny",     "canny_processed.mem",  "Canny",
      "Blur -> Sobel -> thin edges -> double threshold + hysteresis. 255 = edge."),
+    ("log",       "log_processed.mem",    "Laplacian of Gaussian",
+     "Blur -> Laplacian -> zero crossings stronger than THRESH. 255 = edge."),
 ]
 
-STRIP_ORDER = ["original", "sobel", "scharr", "canny"]   # for comparison.png
+STRIP_ORDER = ["original", "sobel", "prewitt", "scharr", "log", "canny"]   # for comparison.png
 
 
 def stats(pixels):

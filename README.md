@@ -5,7 +5,7 @@ Group Members: Karen Bei, Zach Nassar, Kevin Zhang
 Project: FPGA Based Image Processing Pipeline
 
 Brain MRI images are streamed through Verilog image-processing pipelines
-(brightness threshold, Sobel, Scharr and Canny edge detection) so the
+(brightness threshold and Sobel, Prewitt, Scharr, Laplacian of Gaussian and Canny edge detection) so the
 different methods can be compared.
 
 ## Quick start
@@ -30,7 +30,9 @@ rtl/                    Verilog
   common/                 shared: image_params.v, read_image.v, image_writer.v, window3x3.v
   threshold/              pipeline.v - keep only bright pixels
   sobel/                  Sobel edge detection
+  prewitt/                Prewitt edge detection
   scharr/                 Scharr edge detection
+  log/                    Laplacian of Gaussian (blur, Laplacian, zero crossings)
   canny/                  Canny edge detection (blur, gradient, NMS, hysteresis)
 scripts/                Python helpers
   load_image.py           jpg -> input/image_hex.mem + rtl/common/image_params.v
@@ -38,7 +40,7 @@ scripts/                Python helpers
   edge_reference.py       software model; checks the Verilog output pixel-by-pixel
 output/                 results, one folder per pipeline (.mem from the simulation, .png picture)
   comparison.html         all results + numbers on one page
-  comparison.png          original | Sobel | Scharr | Canny strip for slides
+  comparison.png          original | Sobel | Prewitt | Scharr | LoG | Canny strip for slides
 docs/                   team contract, sprint notes, faculty list, AI review log, presentation
 build/                  simulator scratch files and waveforms (not committed)
 ```
@@ -53,7 +55,8 @@ python run.py
 ## Tuning
 
 - **Canny thresholds**: `LOW_THRESH` / `HIGH_THRESH` in `rtl/canny/canny_pipeline.v`
-- **Sobel / Scharr gain**: the `>>` shift on the gradient in `sobel_edge_detection.v` / `scharr_edge_detection.v`
+- **LoG threshold**: `THRESH` in `rtl/log/log_pipeline.v`
+- **Sobel / Prewitt / Scharr gain**: the scaling of `gradient` in `sobel_edge_detection.v` / `prewitt_edge_detection.v` / `scharr_edge_detection.v`
 - **Brightness threshold**: `8'hCC` in `rtl/threshold/process_image.v`
 
 ## Running in another simulator (ModelSim, Vivado, ...)

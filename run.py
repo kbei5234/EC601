@@ -25,11 +25,16 @@ PIPELINES = {
     "sobel":     ["rtl/sobel/sobel_pipeline_tb.v", "rtl/sobel/sobel_pipeline.v",
                   "rtl/sobel/sobel_window.v", "rtl/sobel/line_buffer.v",
                   "rtl/sobel/sobel_edge_detection.v"] + COMMON,
+    "prewitt":   ["rtl/prewitt/prewitt_pipeline_tb.v", "rtl/prewitt/prewitt_pipeline.v",
+                  "rtl/prewitt/prewitt_edge_detection.v"] + COMMON,
     "scharr":    ["rtl/scharr/scharr_pipeline_tb.v", "rtl/scharr/scharr_pipeline.v",
                   "rtl/scharr/scharr_edge_detection.v"] + COMMON,
     "canny":     ["rtl/canny/canny_pipeline_tb.v", "rtl/canny/canny_pipeline.v",
                   "rtl/canny/canny_gaussian.v", "rtl/canny/canny_gradient.v",
                   "rtl/canny/canny_nms.v", "rtl/canny/canny_hysteresis.v"] + COMMON,
+    "log":       ["rtl/log/log_pipeline_tb.v", "rtl/log/log_pipeline.v",
+                  "rtl/canny/canny_gaussian.v", "rtl/log/log_laplacian.v",
+                  "rtl/log/log_zero_crossing.v"] + COMMON,
 }
 
 
@@ -47,12 +52,10 @@ def find_tool(name):
     return path
 
 
-def canny_thresholds():
-    """Read LOW/HIGH_THRESH from canny_pipeline.v so the checker uses the same values."""
-    text = (ROOT / "rtl/canny/canny_pipeline.v").read_text()
-    low = re.search(r"parameter\s+LOW_THRESH\s*=\s*(\d+)", text).group(1)
-    high = re.search(r"parameter\s+HIGH_THRESH\s*=\s*(\d+)", text).group(1)
-    return low, high
+def read_param(verilog_file, name):
+    """Read a parameter's default value so the checker uses the same thresholds."""
+    text = (ROOT / verilog_file).read_text()
+    return re.search(rf"parameter\s+{name}\s*=\s*(\d+)", text).group(1)
 
 
 def main():
@@ -77,8 +80,10 @@ def main():
         print(f"simulated -> output/{name}/")
 
     print("\n=== checking against the Python model ===")
-    low, high = canny_thresholds()
-    check = subprocess.run([sys.executable, "scripts/edge_reference.py", "--low", low, "--high", high],
+    check = subprocess.run([sys.executable, "scripts/edge_reference.py",
+                            "--low", read_param("rtl/canny/canny_pipeline.v", "LOW_THRESH"),
+                            "--high", read_param("rtl/canny/canny_pipeline.v", "HIGH_THRESH"),
+                            "--log-thresh", read_param("rtl/log/log_pipeline.v", "THRESH")],
                            cwd=ROOT)
 
     print("\n=== making pictures ===")

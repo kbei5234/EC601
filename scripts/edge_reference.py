@@ -1,10 +1,10 @@
 """
-Bit-exact software model of the Sobel, Scharr and Canny FPGA pipelines.
+Bit-exact software model of the Sobel, Prewitt, Scharr, LoG and Canny FPGA pipelines.
 
 Use it to check the Verilog simulation output:
 
-    python scripts/edge_reference.py                 # checks output/{sobel,scharr,canny}
-    python scripts/edge_reference.py --low 60 --high 150
+    python scripts/edge_reference.py                 # checks every output/<type>/ folder
+    python scripts/edge_reference.py --low 60 --high 150 --log-thresh 80
 
 It uses the same integer math as the Verilog, including how the hardware
 window wraps around at the left/right image edges, so a correct simulation
@@ -59,6 +59,14 @@ def sobel(w):
     return min(abs(gx) + abs(gy), 255)
 
 
+# ---------------------------------------------------------------- Prewitt
+def prewitt(w):
+    gx = (w[0][2] + w[1][2] + w[2][2]) - (w[0][0] + w[1][0] + w[2][0])
+    gy = (w[2][0] + w[2][1] + w[2][2]) - (w[0][0] + w[0][1] + w[0][2])
+    g = abs(gx) + abs(gy)
+    return min(g + (g >> 2) + (g >> 4), 255)
+
+
 # ---------------------------------------------------------------- Scharr
 def scharr(w):
     gx = 3 * (w[0][2] - w[0][0]) + 10 * (w[1][2] - w[1][0]) + 3 * (w[2][2] - w[2][0])
@@ -89,6 +97,24 @@ def gradient(w):
     return (d << 11) | (ax + ay)
 
 
+# ---------------------------------------------------------------- LoG
+def laplacian(w):
+    neighbours = sum(w[r][c] for r in range(3) for c in range(3)) - w[1][1]
+    return 8 * w[1][1] - neighbours
+
+
+def make_zero_crossing(thresh):
+    def zero_crossing(w):
+        c = w[1][1]
+        if c >= 0:
+            return 0
+        for n in (w[0][1], w[2][1], w[1][0], w[1][2]):   # up, down, left, right
+            if n >= 0 and n - c >= thresh:
+                return 255
+        return 0
+    return zero_crossing
+
+
 def make_nms(low, high):
     def nms(w):
         d, m = w[1][1] >> 11, w[1][1] & 0x7FF
@@ -112,6 +138,17 @@ def hysteresis(w):
 
 def run_sobel(img):
     return window_stage(input_stream(img, 2 * WIDTH), sobel)
+
+
+def run_prewitt(img):
+    return window_stage(input_stream(img, 2 * WIDTH), prewitt)
+
+
+def run_log(img, thresh):
+    s = input_stream(img, 4 * WIDTH)
+    s = window_stage(s, gaussian)
+    s = window_stage(s, laplacian)
+    return window_stage(s, make_zero_crossing(thresh))
 
 
 def run_scharr(img):
@@ -145,13 +182,16 @@ def main():
     p.add_argument("--image", default=str(INPUT_MEM))
     p.add_argument("--low", type=int, default=60, help="Canny LOW_THRESH")
     p.add_argument("--high", type=int, default=150, help="Canny HIGH_THRESH")
+    p.add_argument("--log-thresh", type=int, default=80, help="LoG THRESH")
     args = p.parse_args()
 
     img = read_mem(args.image)
     assert len(img) == N, f"expected {N} pixels, got {len(img)}"
 
     ok = compare("Sobel ", run_sobel(img), OUTPUT_DIR / "sobel" / "sobel_processed.mem")
+    ok &= compare("Prewitt", run_prewitt(img), OUTPUT_DIR / "prewitt" / "prewitt_processed.mem")
     ok &= compare("Scharr", run_scharr(img), OUTPUT_DIR / "scharr" / "scharr_processed.mem")
+    ok &= compare("LoG   ", run_log(img, args.log_thresh), OUTPUT_DIR / "log" / "log_processed.mem")
     ok &= compare("Canny ", run_canny(img, args.low, args.high), OUTPUT_DIR / "canny" / "canny_processed.mem")
     raise SystemExit(0 if ok else 1)
 
