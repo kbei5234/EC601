@@ -1,7 +1,7 @@
 # EC601 Product Design
 
-Group Members: Karen Bei, Zach Nassar, Kevin Zhang
-Boston University Electrical and Computer Engineering Department
+<ins> Group Members </ins>: Karen Bei, Zach Nassar, Kevin Zhang  
+Boston University Electrical and Computer Engineering Department  
 Fall 2026
 
 Project: FPGA Based Image Processing Pipeline
