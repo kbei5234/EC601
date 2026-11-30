@@ -6,7 +6,7 @@ Fall 2026
 
 <ins> Project: </ins> FPGA Based Image Processing Pipeline
 
-</ins> README: </ins> This file
+</ins> README: </ins> This file  
 
 </ins> Prelim Pipeline files: </ins>  
 display_img.py: Python script to display the resulting image  
