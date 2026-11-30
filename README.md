@@ -8,6 +8,15 @@ Fall 2026
 
 <ins> README:</ins> This file  
 
+<ins> Branches:</ins>  
+- main: This branch
+- alt-processing-algorithms: Implements Prewitt, Scharr, Canny, and LoG edge detection methods and compares with Original and Sobel
+- load_image: Handles loading an image into hardware memory
+- Pipeline: Creates the pipeline to read and process the image with thresholding
+- Processing: Implements thresholding by checking pixel value to 0xFF
+- read_and_output_img: Loads an image into memory and outputs back through a Python script
+- sobel_pipeline: Creates the pipeline to read and process the image with Sobel edge detection 
+
 <ins> Prelim Pipeline Folder Files:</ins>  
 - display_img.py: Python script to display the resulting image  
 - image.hex: RGB pixel values of the image converted into hex  
