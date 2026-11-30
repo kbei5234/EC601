@@ -1,14 +1,14 @@
 # EC601 Product Design
 
-<ins> Group Members: </ins> Karen Bei, Zach Nassar, Kevin Zhang  
+<ins> Group Members:</ins> Karen Bei, Zach Nassar, Kevin Zhang  
 Boston University Electrical and Computer Engineering Department  
 Fall 2026  
 
-<ins> Project: </ins> FPGA Based Image Processing Pipeline
+<ins> Project:</ins> FPGA Based Image Processing Pipeline
 
-</ins> README: </ins> This file  
+<ins> README:</ins> This file  
 
-</ins> Prelim Pipeline files: </ins>  
+<ins> Prelim Pipeline files:</ins>  
 - display_img.py: Python script to display the resulting image  
 - image.hex: RGB pixel values of the image converted into hex  
 - image_params.v: Useful constants regarding the image to be used in the pipeline  
