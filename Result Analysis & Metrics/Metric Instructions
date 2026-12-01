@@ -1,12 +1,12 @@
-1. When initializing the project be sure to set the chosen FPGA as “xc7a100tcsg324-1”.
-2. Add the relevant files for the chosen implementation into verilog as design and simulation sources (don’t forget to include the files found in the common folder as well).
+1. When initializing the project be sure to set the chosen FPGA as “xc7a100tcsg324-1”.  
+2. Add the relevant files for the chosen implementation into verilog as design and simulation sources (don’t forget to include the files found in the common folder as well).  
 3. Include the file “timing_constraint.xdc”, which can be found in this folder. Alternatively, create your own constraint file and include the line:
 
 create_clock -period 10.000 -name sys_clk [get_ports clk] 
 
-Making sure that the clk within the brackets matches the name of the clock in the source at the top of the hierarchy.
-4. Look for “image_params.v” in the “Non-module files” folder within the "Design Sources" folder in the Sources window. Right click it and set the file type to “Verilog Header”. Then right click it again and click “Set Global Include”.
-5. Run both the Synthesis and Implementation.
+    Making sure that the clk within the brackets matches the name of the clock in the source at the top of the hierarchy.
+4. Look for “image_params.v” in the “Non-module files” folder within the "Design Sources" folder in the Sources window. Right click it and set the file type to “Verilog Header”. Then right click it again and click “Set Global Include”.  
+5. Run both the Synthesis and Implementation.  
 6. Once both of these operations have been completed, the relevant reports can be accessed beneath the Implementation tab within the Flow Navigator on the lefthand side of the application. 
-7. When selecting a report, a window may open. Simply click the OK box. Afterwards, the reports should be available at the bottom of the page.
-8. When previously gathering data, the Power, Timing, and Utilization (specifically the Summary subsection) tabs were used.
+7. When selecting a report, a window may open. Simply click the OK box. Afterwards, the reports should be available at the bottom of the page.  
+8. When previously gathering data, the Power, Timing, and Utilization (specifically the Summary subsection) tabs were used.  
