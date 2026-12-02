@@ -1,14 +1,22 @@
 1. When initializing the project be sure to set the chosen FPGA as “xc7a100tcsg324-1”.  
   
 2. Add the relevant files for the chosen implementation into verilog as design and simulation sources (don’t forget to include 
-   the files found in the common folder as well).  
+   the files found in the common folder as well). 
   
 3. Include the file “timing_constraint.xdc”, which can be found in this folder. Alternatively, create your own constraint file 
    and include the line:
 
 create_clock -period 10.000 -name sys_clk [get_ports clk] 
 
-   Making sure that the clk within the brackets matches the name of the clock in the source at the top of the hierarchy.
+   Making sure that the clk within the brackets matches the name of the clock in the source at the top of the hierarchy. The 
+   10.000 represents a clock period of 10 ns, so make sure to set the clock period to the relevant value for the implementation
+   being tested.
+
+4. Also include the two files "image_writer_bench.v" and "read_image_bench.v". These two files should replace the "image_writer.v"
+   and "read_image.v" in the heirarchy. Disable both "image_writer.v" and "read_image.v". Due to the structure of the "image_writer.v"
+   and "read_image.v" files, synthesis does not recognize the rest of the logic being implemented as significant. The "image_writer_bench.v" 
+   and "read_image_bench.v" files correct this issue. In the unique case that you are testing the Threshold implementation, also include
+   "process_image_bench.v".
   
 4. Look for “image_params.v” in the “Non-module files” folder within the "Design Sources" folder in the Sources window. Right 
    click it and set the file type to “Verilog Header”. Then right click it again and click “Set Global Include”.  
