@@ -20,13 +20,20 @@ create_clock -period 10.000 -name sys_clk [get_ports clk]
   
 4. Look for “image_params.v” in the “Non-module files” folder within the "Design Sources" folder in the Sources window. Right 
    click it and set the file type to “Verilog Header”. Then right click it again and click “Set Global Include”.  
+
+5. Disable any other modules that are not found within the heirarchy of the implementation being tested. This can be achieved by right clicking
+   these files and selecting "Disable".
+
+6. Click on the settings tab at the top left of the screen under "Flow Navigator". Within the opened menu, select synthesis then scroll to the bottom 
+   of the page. In the box labelled "More Options*" write "-mode out_of_context". This will cause the synthesis to be run in the out of context mode. 
+   in this mode, the chosen heirarchy will be synthezied as though it were not being connected to the input and output pins of the board. 
   
-5. Run both the Synthesis and Implementation.  
+7. Run both the Synthesis and Implementation.  
   
-6. Once both of these operations have been completed, the relevant reports can be accessed beneath the Implementation tab within
+8. Once both of these operations have been completed, the relevant reports can be accessed beneath the Implementation tab within
    the Flow Navigator on the lefthand side of the application. 
   
-7. When selecting a report, a window may open. Simply click the OK box. Afterwards, the reports should be available at the 
+9. When selecting a report, a window may open. Simply click the OK box. Afterwards, the reports should be available at the 
    bottom of the page.  
   
-8. When previously gathering data, the Power, Timing, and Utilization (specifically the Summary subsection) tabs were used.  
+10. When previously gathering data, the Power, Timing, and Utilization (specifically the Summary subsection) tabs were used.  
